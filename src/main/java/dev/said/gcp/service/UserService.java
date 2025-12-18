@@ -10,7 +10,7 @@ public interface UserService {
 
     UserResponseDto createUser(UserCreateRequestDto request);
 
-    UserResponseDto getUserById(String id);
+    UserResponseDto getUserById(Long id);
 
     UserResponseDto getUserByPinfl(String pinfl);
 }

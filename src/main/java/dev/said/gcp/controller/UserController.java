@@ -4,6 +4,8 @@ import dev.said.gcp.dto.request.UserCreateRequestDto;
 import dev.said.gcp.dto.response.UserResponseDto;
 import dev.said.gcp.service.UserService;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -41,18 +43,18 @@ public class UserController {
     }
 
     @PostMapping
-    public ResponseEntity<UserResponseDto> createUser(@Valid @RequestBody UserCreateRequestDto request) {
+    public ResponseEntity<UserResponseDto> createUser(@Valid @NotNull @RequestBody UserCreateRequestDto request) {
         return ResponseEntity.ok(userService.createUser(request));
     }
 
     @GetMapping("/by-id/{id}")
-    public ResponseEntity<UserResponseDto> getUserById(@PathVariable("id") String id) {
+    public ResponseEntity<UserResponseDto> getUserById(@Positive @PathVariable("id") Long id) {
         return ResponseEntity.ok(userService.getUserById(id));
     }
 
 
     @GetMapping("/by-pinfl/{pinfl}")
-    public ResponseEntity<UserResponseDto> getUserByPinfl(@PathVariable("pinfl") String pinfl) {
+    public ResponseEntity<UserResponseDto> getUserByPinfl(@Positive @PathVariable("pinfl") String pinfl) {
         return ResponseEntity.ok(userService.getUserByPinfl(pinfl));
     }
 

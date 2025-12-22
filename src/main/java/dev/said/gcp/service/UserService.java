@@ -13,4 +13,6 @@ public interface UserService {
     UserResponseDto getUserById(Long id);
 
     UserResponseDto getUserByPinfl(String pinfl);
+
+    String testNotificationServiceAdapter(String word);
 }

@@ -6,23 +6,25 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
 
+import static dev.said.gcp.constants.enums.NotificationServiceEndpoints.SENDING_TEST_GET_URL;
+
 @Slf4j
 @Component
 @RequiredArgsConstructor
 @FieldDefaults(level = lombok.AccessLevel.PRIVATE, makeFinal = true)
-public class NotificationAdapter {
+public class NotificationServiceAdapter {
 
     RestClient restClient;
 
-    public void getUserInfo() {
+    public String requestTestGet(String word) {
         var result = restClient
             .get()
-            .uri(
-                "https://api.ipify.org")
+            .uri(SENDING_TEST_GET_URL.getPath(), word)
             .retrieve()
             .body(String.class);
 
-        log.info("{}", result);
+        log.info("The result from notificationService: {}", result);
+        return result;
     }
 
 }

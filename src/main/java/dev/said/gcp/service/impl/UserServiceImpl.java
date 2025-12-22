@@ -1,5 +1,6 @@
 package dev.said.gcp.service.impl;
 
+import dev.said.gcp.component.adapter.NotificationServiceAdapter;
 import dev.said.gcp.dto.request.UserCreateRequestDto;
 import dev.said.gcp.dto.response.UserResponseDto;
 import dev.said.gcp.entity.BaseEntity;
@@ -22,6 +23,7 @@ public class UserServiceImpl implements UserService {
 
     private final UserMapper userMapper;
     private final UserRepository userRepository;
+    private final NotificationServiceAdapter notificationServiceAdapter;
 
     @Override
     public Page<UserResponseDto> getAllUsers(Pageable pageable) {
@@ -65,6 +67,13 @@ public class UserServiceImpl implements UserService {
             .filter(BaseEntity::isActive)
             .map(userMapper::toDto)
             .orElseThrow(() -> new UserNotFoundException(pinfl));
+
+    }
+
+    @Override
+    public String testNotificationServiceAdapter(String word) {
+        String requestTestGet = notificationServiceAdapter.requestTestGet(word);
+        return "Result: " + requestTestGet + "NotificationServiceAdapter was tested";
 
     }
 }

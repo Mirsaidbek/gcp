@@ -58,6 +58,11 @@ public class UserController {
         return ResponseEntity.ok(userService.getUserByPinfl(pinfl));
     }
 
+    @GetMapping("/test-rest-client/{word}")
+    public ResponseEntity<String> testNotificationServiceAdapter(@PathVariable("word") String word) {
+        return ResponseEntity.ok(userService.testNotificationServiceAdapter(word));
+    }
+
 
 //    GET api/gcp/users
 //    POST api/gcp/users
